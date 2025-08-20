@@ -13,7 +13,7 @@ use crate::{ext::Exe, service::site::SourcedSiteFile};
 
 pub async fn compile_sass(style_file: &SourcedSiteFile, optimise: bool) -> Result<Outcome<String>> {
     let mut args = vec![style_file.source.as_str()];
-    optimise.then(|| args.push("--no-source-map"));
+    // optimise.then(|| args.push("--no-source-map"));
 
     let exe = Exe::Sass.get().await.dot()?;
 
